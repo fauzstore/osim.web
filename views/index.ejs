@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Website OSIS</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<style>
+
+body{
+
+background:#f5f7fb;
+
+font-family:Arial,Helvetica,sans-serif;
+
+}
+
+.hero{
+
+background:linear-gradient(135deg,#0d6efd,#4dabff);
+
+color:white;
+
+padding:100px 20px;
+
+text-align:center;
+
+}
+
+.hero h1{
+
+font-size:50px;
+
+font-weight:bold;
+
+}
+
+.hero p{
+
+font-size:20px;
+
+}
+
+.section{
+
+padding:60px 20px;
+
+}
+
+.card{
+
+border:none;
+
+border-radius:15px;
+
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+}
+
+.gallery img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+border-radius:10px;
+
+}
+
+footer{
+
+background:#0d6efd;
+
+color:white;
+
+padding:20px;
+
+text-align:center;
+
+margin-top:50px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="/">OSIS</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+
+<a class="nav-link" href="#tentang">Tentang</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#agenda">Agenda</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#galeri">Galeri</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="btn btn-light ms-3" href="/login">
+
+Admin
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>Website OSIS</h1>
+
+<p>
+
+Selamat datang di Website Resmi Organisasi Siswa Intra Sekolah
+
+</p>
+
+</div>
+
+</section>
+
+<section id="tentang" class="section">
+
+<div class="container">
+
+<h2 class="text-center mb-5">
+
+Tentang OSIS
+
+</h2>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="card p-4">
+
+<h4>Visi</h4>
+
+<p>
+
+Menjadikan OSIS sebagai organisasi yang aktif, kreatif,
+
+berprestasi serta menjadi teladan bagi seluruh siswa.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="card p-4">
+
+<h4>Misi</h4>
+
+<ul>
+
+<li>Meningkatkan kedisiplinan siswa</li>
+
+<li>Menyelenggarakan kegiatan positif</li>
+
+<li>Mengembangkan bakat siswa</li>
+
+<li>Membangun kerja sama</li>
+
+<li>Menumbuhkan jiwa kepemimpinan</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="agenda" class="section bg-light">
+
+<div class="container">
+
+<h2 class="text-center mb-5">
+
+Agenda Kegiatan
+
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="card p-3">
+
+<h5>MPLS</h5>
+
+<p>
+
+Pengenalan lingkungan sekolah bagi peserta didik baru.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card p-3">
+
+<h5>Bakti Sosial</h5>
+
+<p>
+
+Kegiatan sosial untuk masyarakat sekitar.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card p-3">
+
+<h5>Class Meeting</h5>
+
+<p>
+
+Perlombaan antar kelas setelah ujian.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="galeri" class="section">
+
+<div class="container">
+
+<h2 class="text-center mb-5">
+
+Galeri Kegiatan
+
+</h2>
+
+<div class="row">
+
+<% if(photos.length==0){ %>
+
+<div class="col-12">
+
+<div class="alert alert-warning text-center">
+
+Belum ada foto kegiatan.
+
+</div>
+
+</div>
+
+<% } %>
+
+<% photos.forEach(photo=>{ %>
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+<div class="card gallery">
+
+<img src="/uploads/<%= photo.filename %>">
+
+<div class="card-body">
+
+<h5>
+
+<%= photo.title %>
+
+</h5>
+
+<p>
+
+<%= photo.description %>
+
+</p>
+
+<p class="text-muted">
+
+<%= photo.created_at %>
+
+</p>
+
+<a href="/gallery/<%= photo.id %>"
+
+class="btn btn-primary">
+
+Lihat Detail
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Upload Admin -->
+
+<section class="section bg-light">
+
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card p-4">
+
+<h3 class="text-center mb-4">
+
+Upload Kegiatan Baru
+
+</h3>
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Judul Kegiatan
+
+</label>
+
+<input
+type="text"
+name="title"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Deskripsi Kegiatan
+
+</label>
+
+<textarea
+name="description"
+class="form-control"
+rows="5"
+required></textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Pilih Foto
+
+</label>
+
+<input
+type="file"
+name="photo"
+class="form-control"
+accept="image/*"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Password Admin
+
+</label>
+
+<input
+type="password"
+name="password"
+class="form-control"
+required>
+
+</div>
+
+<button
+class="btn btn-success w-100">
+
+Upload Foto
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Daftar Foto -->
+
+<section class="section">
+
+<div class="container">
+
+<h2 class="text-center mb-5">
+
+Kelola Foto
+
+</h2>
+
+<div class="row">
+
+<% photos.forEach(photo=>{ %>
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+<div class="card">
+
+<img
+src="/uploads/<%= photo.filename %>"
+class="card-img-top"
+style="height:250px;object-fit:cover;">
+
+<div class="card-body">
+
+<h5>
+
+<%= photo.title %>
+
+</h5>
+
+<p>
+
+<%= photo.description %>
+
+</p>
+
+<form
+action="/delete/<%= photo.id %>"
+method="POST">
+
+<div class="mb-3">
+
+<input
+type="password"
+name="password"
+class="form-control"
+placeholder="Password Admin"
+required>
+
+</div>
+
+<button
+class="btn btn-danger w-100">
+
+Hapus Foto
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+<div class="container">
+
+<h4>
+
+OSIS SMK / SMA
+
+</h4>
+
+<p>
+
+Website Resmi Organisasi Siswa Intra Sekolah
+
+</p>
+
+<p>
+
+© 2026 All Rights Reserved
+
+</p>
+
+</div>
+
+</footer>
+
+<script src="/js/main.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
